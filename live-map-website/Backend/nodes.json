@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    {"id": "node_1", "lat": 28.6139, "lng": 77.2090, "name": "Central Point"},
+    {"id": "node_2", "lat": 28.6150, "lng": 77.2110, "name": "North Point"}
+  ],
+  "edges": [
+    {"from": "node_1", "to": "node_2", "weight": 0.5, "type": "walk"}
+  ]
+}

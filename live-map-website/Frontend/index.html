@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveMap - Navigation & Nearby Services</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                <button class="tab-btn" onclick="showTab('register')">Register</button>
+            </div>
+            
+            <!-- Login Tab -->
+            <div id="login" class="tab-content active">
+                <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+            
+            <!-- Register Tab -->
+            <div id="register" class="tab-content">
+                <h2><i class="fas fa-user-plus"></i> Register</h2>
+                <form id="registerForm">
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <button type="submit">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until login) -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span id="userName">Welcome!</span>
+                <button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </header>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <div class="location-info">
+                <i class="fas fa-map-marker-alt"></i>
+                <span id="currentLocation">Getting location...</span>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="startPoint" placeholder="Starting point">
+                <input type="text" id="endPoint" placeholder="Destination">
+                <select id="travelMode">
+                    <option value="walk">🚶 Walk</option>
+                    <option value="bike">🚲 Bike</option>
+                    <option value="car">🚗 Car</option>
+                    <option value="bus">🚌 Bus</option>
+                </select>
+                <button id="findRouteBtn"><i class="fas fa-route"></i> Find Route</button>
+            </div>
+
+            <div class="nearby-services">
+                <button class="service-btn" data-type="hospital"><i class="fas fa-hospital"></i> Hospital</button>
+                <button class="service-btn" data-type="restaurant"><i class="fas fa-utensils"></i> Restaurant</button>
+                <button class="service-btn" data-type="petrol"><i class="fas fa-gas-pump"></i> Petrol Pump</button>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- Route Info Panel -->
+        <div id="routeInfo" class="route-info hidden">
+            <div class="route-details">
+                <h3><i class="fas fa-directions"></i> Route Information</h3>
+                <div id="routeStats"></div>
+                <button id="clearRouteBtn"><i class="fas fa-times"></i> Clear Route</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
